@@ -1,0 +1,59 @@
+/* responsive */
+#moviesContainer {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* Default 5 columns */
+  gap: 20px; /* Gap between elements */
+  padding: 20px;
+}
+
+#seriesContainer,#watchlistContainer, #watchedContentContainer {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* Default 5 columns */
+  gap: 20px; /* Gap between elements */
+  padding: 20px;
+}
+
+/* movie and series styling */
+.movie {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  background-color: #f4f4f4;
+}
+
+/* movie and series image */
+.movie img, .series img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+/* button styling */
+.movie button, .series button {
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  background-color: #007BFF;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.movie button:hover, .series button:hover {
+  background-color: #0056b3;
+}
+
+/* for small screens */
+@media (max-width: 600px) {
+  #moviesContainer, #seriesContainer, #watchlistContainer, #watchedContentContainer {
+    grid-template-columns: 1fr; /* 1 column */
+  }
+}
+
+/* for medium screens */
+@media (max-width: 1024px) {
+  #moviesContainer, #seriesContainer, #watchlistContainer, #watchedContentContainer {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+  }
+}

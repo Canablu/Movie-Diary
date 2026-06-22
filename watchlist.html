@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watchlist</title>
+  <link rel="stylesheet" href="css/css/mainstyle.css">
+  
+</head>
+<body>
+  
+  <h1>Your Watchlist</h1>
+  <div id="watchlistContainer"></div>
+
+  <script>
+    // Load the watchlist from localStorage and display it
+    document.addEventListener("DOMContentLoaded", function () {
+      const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+      const watchlistContainer = document.getElementById("watchlistContainer");
+
+      if (watchlist.length > 0) {
+        watchlistContainer.innerHTML = watchlist
+          .map(item => `
+            <div class="movie">
+              <h2>${item.title}</h2>
+              <img src="${item.image}" alt="${item.title}">
+              <p><strong>Genre:</strong> ${item.genre}</p>
+              <p>${item.synopsis}</p>
+              <p><strong>Type:</strong> ${item.type === 'movie' ? 'Movie' : 'Series'}</p>
+              <button onclick="removeFromWatchlist(${item.id}, '${item.type}')">Remove</button>
+            </div>
+          `).join("");
+      } else {
+        watchlistContainer.innerHTML = "<p>Your watchlist is empty.</p>";
+      }
+    });
+
+    // Remove an item from the watchlist
+    function removeFromWatchlist(id, type) {
+      let watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+      watchlist = watchlist.filter(item => !(item.id === id && item.type === type));
+      localStorage.setItem("watchlist", JSON.stringify(watchlist));
+      alert("Item has been removed from your watchlist.");
+      updateWatchlistDisplay(); // Update the DOM dynamically without reloading
+    }
+
+    // Update the watchlist display dynamically
+    function updateWatchlistDisplay() {
+      const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+      const watchlistContainer = document.getElementById("watchlistContainer");
+
+      if (watchlist.length > 0) {
+        watchlistContainer.innerHTML = watchlist
+          .map(item => `
+            <div class="movie">
+              <h2>${item.title}</h2>
+              <img src="${item.image}" alt="${item.title}">
+              <p><strong>Genre:</strong> ${item.genre}</p>
+              <p>${item.synopsis}</p>
+              <p><strong>Type:</strong> ${item.type === 'movie' ? 'Movie' : 'Series'}</p>
+              <button onclick="removeFromWatchlist(${item.id}, '${item.type}')">Remove</button>
+            </div>
+          `).join("");
+      } else {
+        watchlistContainer.innerHTML = "<p>Your watchlist is empty.</p>";
+      }
+    }
+  </script>
+</body>
+</html>

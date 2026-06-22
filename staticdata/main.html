@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Main Menu</title>
+</head>
+<body>
+  <h1>Welcome to the Main Menu</h1>
+  <p>You have successfully logged in or signed up!</p>
+  <button id="logoutButton">Logout</button>
+
+  <script>
+    
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", () => {
+      localStorage.removeItem("isLoggedIn"); 
+      window.location.href = "login.html"; 
+    });
+  </script>
+</body>
+</html>

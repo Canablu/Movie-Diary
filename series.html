@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Series</title>
+  <link rel="stylesheet" href="css/css/mainstyle.css">
+ 
+</head>
+<body>
+
+  <h1>Series List</h1>
+  <input type="text" id="searchInput" placeholder="Search by title or genre..." oninput="searchSeries()">
+  <div id="seriesContainer"></div>
+
+  <script src="staticdata/series.js"></script>
+  <script>
+    // Retrieve watchlist and watched series data from localStorage
+    let watchedSeries = JSON.parse(localStorage.getItem('watchedSeries')) || [];
+    let watchlist = JSON.parse(localStorage.getItem('watchlist')) || [];
+
+    // Reference to the container element
+    const seriesContainer = document.getElementById("seriesContainer");
+
+    // Dynamically render the series list
+    function renderSeries(seriesList) {
+      seriesContainer.innerHTML = seriesList.map(series => `
+        <div class="movie">
+          <h2>${series.title}</h2>
+          <img src="${series.image}" alt="${series.title}">
+          <p><strong>Genre:</strong> ${series.genre}</p>
+          <p>${series.synopsis}</p>
+          <button onclick="markAsWatched(${series.id})">Mark as Watched</button>
+          <button onclick="addToWatchlist(${series.id})">Add to Watchlist</button>
+        </div>
+      `).join("");
+    }
+
+    // search 
+    renderSeries(series);
+
+    window.searchSeries = function () {
+      const searchInput = document.getElementById("searchInput").value.toLowerCase();
+      const filteredSeries = series.filter(s =>
+        s.title.toLowerCase().includes(searchInput) ||
+        s.genre.toLowerCase().includes(searchInput)
+      );
+      renderSeries(filteredSeries);
+    };
+
+    // Function to mark a series as watched
+    function markAsWatched(seriesId) {
+      const seriesItem = series.find(s => s.id === seriesId);
+
+      if (!watchedSeries.some(s => s.id === seriesId)) {
+        watchedSeries.push(seriesItem);
+        localStorage.setItem('watchedSeries', JSON.stringify(watchedSeries));
+        alert(`${seriesItem.title} has been added to your history!`);
+      } else {
+        alert(`${seriesItem.title} is already in your history.`);
+      }
+    }
+
+    // Function to add a series to the watchlist
+    function addToWatchlist(seriesId) {
+      const seriesItem = series.find(s => s.id === seriesId);
+
+      if (!watchlist.some(item => item.id === seriesId && item.type === 'series')) {
+        watchlist.push({ ...seriesItem, type: 'series' }); // Add type to differentiate movies and series
+        localStorage.setItem('watchlist', JSON.stringify(watchlist));
+        alert(`${seriesItem.title} has been added to your watchlist!`);
+      } else {
+        alert(`${seriesItem.title} is already in your watchlist.`);
+      }
+    }
+  </script>
+</body>
+</html>

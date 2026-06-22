@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History</title>
+  <link rel="stylesheet" href="css/css/mainstyle.css">
+ 
+</head>
+<body>
+ 
+  
+  <h1>Your Watched Content</h1>
+  <div id="watchedContentContainer"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Retrieve data from localStorage
+      const watchedMovies = JSON.parse(localStorage.getItem("watchedMovies")) || [];
+      const watchedSeries = JSON.parse(localStorage.getItem("watchedSeries")) || [];
+
+      // Combine watched movies and series
+      const allWatchedContent = [...watchedMovies, ...watchedSeries];
+      const container = document.getElementById("watchedContentContainer");
+
+      // Render the watched content or display a placeholder if empty
+      if (allWatchedContent.length > 0) {
+        container.innerHTML = allWatchedContent
+          .map(content => `
+            <div class="movie">
+              <h2>${content.title}</h2>
+              <img src="${content.image}" alt="${content.title}">
+              <p><strong>Genre:</strong> ${content.genre}</p>
+              <p>${content.synopsis}</p>
+              <p><strong>Type:</strong> ${content.type === 'movie' ? 'Movie' : 'Series'}</p>
+            </div>
+          `)
+          .join(""); // Efficient rendering using innerHTML
+      } else {
+        container.innerHTML = "<p>No movies or series watched yet.</p>";
+      }
+    });
+  </script>
+</body>
+</html>

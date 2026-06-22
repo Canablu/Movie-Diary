@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movies</title>
+    <link rel="stylesheet" href="css/css/mainstyle.css">
+</head>
+<body>
+   
+  <h1>Movies List</h1>
+    <!-- Search Bar -->
+    <input type="text" id="searchInput" placeholder="Search by title or genre..." oninput="searchMovies()">
+  <div id="moviesContainer"></div>
+
+  <script src="staticdata/movie.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const watchedMovies = JSON.parse(localStorage.getItem("watchedMovies")) || [];
+      const watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+      const moviesContainer = document.getElementById("moviesContainer");
+
+      // Dynamically render movie data
+      function renderMovies(movielist){
+      moviesContainer.innerHTML = movies.map(movie => `
+        <div class="movie">
+          <h2>${movie.title}</h2>
+          <img src="${movie.image}" alt="${movie.title}">
+          <p><strong>Genre:</strong> ${movie.genre}</p>
+          <p>${movie.synopsis}</p>
+          <button onclick="markAsWatched(${movie.id})">Mark as Watched</button>
+          <button onclick="addToWatchlist(${movie.id})">Add to Watchlist</button>
+        </div>
+      `).join(""); // Efficiently build and render all movies
+      }
+
+        // Initial render
+      renderMovies(movies);
+
+    // Search functionality
+    window.searchMovies = function () {
+      const searchInput = document.getElementById("searchInput").value.toLowerCase();
+      const filteredMovies = movies.filter(movie =>
+        movie.title.toLowerCase().includes(searchInput) || 
+        movie.genre.toLowerCase().includes(searchInput)
+      );
+      renderMovies(filteredMovies);
+    };
+
+    // mark as watched
+      window.markAsWatched = function(movieId) {
+        const movie = movies.find(m => m.id === movieId);
+
+        if (!watchedMovies.some(m => m.id === movieId)) {
+          watchedMovies.push({ ...movie, type: "movie" });
+          localStorage.setItem("watchedMovies", JSON.stringify(watchedMovies));
+          alert(`${movie.title} has been added to your history!`);
+        } else {
+          alert(`${movie.title} is already in your history.`);
+        }
+      };
+
+      // add to watchlist
+      window.addToWatchlist = function(movieId) {
+        const movie = movies.find(m => m.id === movieId);
+
+        if (!watchlist.some(item => item.id === movieId && item.type === "movie")) {
+          watchlist.push({ ...movie, type: "movie" }); // Add a type field
+          localStorage.setItem("watchlist", JSON.stringify(watchlist));
+          alert(`${movie.title} has been added to your watchlist!`);
+        } else {
+          alert(`${movie.title} is already in your watchlist.`);
+        }
+      };
+    });
+  </script>
+</body>
+</html>
